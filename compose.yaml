@@ -1,0 +1,13 @@
+services:
+  ttyd-tops:
+    image: btleffler/ttyd-tops:btop  # swap tag to switch tools (top, htop, btop, atop, bottom)
+    pid: host
+    ports:
+      - 127.0.0.1:7681:7681
+    # Tier 2 — defense in depth: block kill/tkill/tgkill syscalls at the kernel level.
+    # security_opt:
+    #   - seccomp:./nokill.json
+    # Tier 3 — opt in to kill capability (run as root in the container).
+    # See README.md for the full security explanation before enabling.
+    # user: "0:0"
+    restart: unless-stopped
